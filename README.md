@@ -15,36 +15,39 @@ Makes **LonaRPG B.0.10.7.5** run smoothly on **JoiPlay** (Android), cuts startup
 ## What you need
 
 - **LonaRPG B.0.10.7.5**
-- **Python 3** — either on a PC *(patch the game folder on PC, then copy it to your phone)* or on Android via **Termux**.
+- **Termux** on Android *(install from F-Droid or GitHub, with `python` and `git`)*.
 
 ## How to install
 
 1. *(Recommended)* Launch LonaRPG once in JoiPlay so it generates its config files (`UserData/GameLona.ini` and `settings.json`). If you skip this, just re-run step 4 once after your first launch.
-2. Download this repo *(click the green **Code** button → **Download ZIP**, then extract it)*.
-3. Open a terminal inside the extracted folder *(Command Prompt / PowerShell on Windows, Terminal on Mac/Linux, or Termux on Android)*.
+2. Open **Termux**, grant storage access, and install Python & Git:
+   ```bash
+   termux-setup-storage
+   pkg install python git
+   ```
+3. Clone the repo and enter it:
+   ```bash
+   git clone https://github.com/mkxp-patches/lonarpg.git
+   cd lonarpg
+   ```
 4. Run the installer pointed at your LonaRPG folder:
-   - **Android (Termux) / Mac / Linux:**
-     ```bash
-     python3 apply.py --apply --game-dir "/path/to/LonaRPG"
-     ```
-   - **Windows:**
-     ```cmd
-     python apply.py --apply --game-dir "C:\path\to\LonaRPG"
-     ```
-   *(Tip: On Android/Termux, if your game is in `/storage/emulated/0/Games/Windows/LonaRPG`, you can simply run `python3 apply.py --apply`.)*
+   ```bash
+   python3 apply.py --apply --game-dir "/storage/emulated/0/path/to/LonaRPG"
+   ```
+   *(Tip: If your game is in `/storage/emulated/0/Games/Windows/LonaRPG`, you can simply run `python3 apply.py --apply`.)*
 5. Launch LonaRPG in JoiPlay! Expect the **very first launch** to take ~15 seconds while it builds the startup cache — every launch after that will be much faster.
 
 > **Important:** Don't just copy `99990_joiplay_perf.rb` by itself — `apply.py` also fixes several base game files needed to stop crashes and speed up startup.
 
 ## How to uninstall
 
-Run the same command with `--revert` instead of `--apply`:
+Run the same command in Termux with `--revert` instead of `--apply`:
 
 ```bash
-python3 apply.py --revert --game-dir "/path/to/LonaRPG"
+python3 apply.py --revert --game-dir "/storage/emulated/0/path/to/LonaRPG"
 ```
 
-*(Use `python` instead of `python3` on Windows.)* This restores all original backups and removes the patch script and boot cache.
+This restores all original backups and removes the patch script and boot cache.
 
 ## Technical details & benchmarks
 
